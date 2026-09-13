@@ -1,0 +1,132 @@
+# Xiaohe double-pinyin settings for the Rime Ice dictionary and English input.
+
+patch:
+  schema/name: 小鹤双拼
+
+  # Add the English dictionary used by the mounted table translators.
+  schema/dependencies:
+    - stroke
+    - melt_eng
+
+  # Keep Xiaohe double pinyin while adding sentence and mixed-language input.
+  engine/translators:
+    - punct_translator
+    - reverse_lookup_translator
+    - script_translator
+    - table_translator@melt_eng
+    - table_translator@cn_en
+  engine/filters:
+    - lua_filter@*corrector
+    - lua_filter@*autocap_filter
+    - lua_filter@*long_word_filter
+    - lua_filter@*reduce_english_filter
+    - simplifier
+    - lua_filter@*cn_en_spacer
+    - lua_filter@*en_spacer
+    - uniquifier
+
+  # Uppercase letters are literal English characters. Circled letters below
+  # are temporary markers so they cannot collide with those characters.
+  speller/alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`
+  speller/initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  speller/algebra:
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Ⓠ/
+    - xform/(.)ei$/$1Ⓦ/
+    - xform/uan$/Ⓡ/
+    - xform/[uv]e$/Ⓣ/
+    - xform/un$/Ⓨ/
+    - xform/^sh/Ⓤ/
+    - xform/^ch/Ⓘ/
+    - xform/^zh/Ⓥ/
+    - xform/uo$/Ⓞ/
+    - xform/ie$/Ⓟ/
+    - xform/(.)i?ong$/$1Ⓢ/
+    - xform/ing$|uai$/Ⓚ/
+    - xform/(.)ai$/$1Ⓓ/
+    - xform/(.)en$/$1Ⓕ/
+    - xform/(.)eng$/$1Ⓖ/
+    - xform/[iu]ang$/Ⓛ/
+    - xform/(.)ang$/$1Ⓗ/
+    - xform/ian$/Ⓜ/
+    - xform/(.)an$/$1Ⓙ/
+    - xform/(.)ou$/$1Ⓩ/
+    - xform/[iu]a$/Ⓧ/
+    - xform/iao$/Ⓝ/
+    - xform/(.)ao$/$1Ⓒ/
+    - xform/ui$/Ⓥ/
+    - xform/in$/Ⓑ/
+    - xlit/ⓆⓌⓇⓉⓎⓊⒾⓄⓅⓈⒹⒻⒼⒽⒿⓀⓁⓏⓍⒸⓋⒷⓃⓂ/qwrtyuiopsdfghjklzxcvbnm/
+
+  # Use the large Rime Ice dictionary and keep long-word completion enabled.
+  translator/dictionary: rime_ice
+  translator/prism: double_pinyin_flypy
+  translator/enable_completion: true
+  translator/enable_word_completion: true
+  translator/enable_sentence: true
+  translator/initial_quality: 1.2
+  translator/spelling_hints: 8
+  translator/always_show_comments: true
+  translator/comment_format:
+    - xform/^/［/
+    - xform/$/］/
+  translator/preedit_format:
+    - xform/([bpmfdtnljqx])n/$1iao/
+    - xform/(\w)g/$1eng/
+    - xform/(\w)q/$1iu/
+    - xform/(\w)w/$1ei/
+    - xform/([dtnlgkhjqxyvuirzcs])r/$1uan/
+    - xform/(\w)t/$1ve/
+    - xform/(\w)y/$1un/
+    - xform/([dtnlgkhvuirzcs])o/$1uo/
+    - xform/(\w)p/$1ie/
+    - xform/([jqx])s/$1iong/
+    - xform/(\w)s/$1ong/
+    - xform/(\w)d/$1ai/
+    - xform/(\w)f/$1en/
+    - xform/(\w)h/$1ang/
+    - xform/(\w)j/$1an/
+    - xform/([gkhvuirzcs])k/$1uai/
+    - xform/(\w)k/$1ing/
+    - xform/([jqxnl])l/$1iang/
+    - xform/(\w)l/$1uang/
+    - xform/(\w)z/$1ou/
+    - xform/([gkhvuirzcs])x/$1ua/
+    - xform/(\w)x/$1ia/
+    - xform/(\w)c/$1ao/
+    - xform/([dtgkhvuirzcs])v/$1ui/
+    - xform/(\w)b/$1in/
+    - xform/(\w)m/$1ian/
+    - xform/([aoe])\1(\w)/$1$2/
+    - xform/(^|[ '])v/$1zh/
+    - xform/(^|[ '])i/$1ch/
+    - xform/(^|[ '])u/$1sh/
+    - xform/([jqxy])v/$1u/
+    - xform/([nl])v/$1ü/
+    - 'xform/(?<=[A-Z])\s(?=[A-Z])//'
+
+  # English words and Xiaohe-specific mixed Chinese-English entries.
+  melt_eng/dictionary: melt_eng
+  melt_eng/enable_completion: true
+  melt_eng/enable_sentence: false
+  melt_eng/enable_user_dict: false
+  melt_eng/initial_quality: 1.1
+  melt_eng/comment_format:
+    - xform/.*//
+  cn_en/dictionary: ""
+  cn_en/user_dict: en_dicts/cn_en_flypy
+  cn_en/db_class: stabledb
+  cn_en/enable_completion: true
+  cn_en/enable_sentence: false
+  cn_en/initial_quality: 0.5
+  cn_en/comment_format:
+    - xform/^.+$//
+
+  # Improve sentence selection and make English continuous across commits.
+  long_word_filter/count: 2
+  long_word_filter/idx: 4
+  reduce_english_filter/mode: all
+  reduce_english_filter/idx: 2

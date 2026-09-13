@@ -1,0 +1,14 @@
+patch:
+  "menu/page_size": 9  # 可选：候选词数量，雾凇推荐 9 个
+  schema_list:
+    - schema: rime_ice             # <--- 雾凇拼音 (加在第一位作为默认)
+    - schema: double_pinyin_flypy  # 小鹤双拼
+    - schema: luna_pinyin          # 朙月拼音
+    - schema: luna_pinyin_simp     # 朙月拼音·简化字
+    - schema: luna_pinyin_fluency  # 朙月拼音·语句流
+    - schema: bopomofo             # 注音
+    - schema: bopomofo_tw          # 注音·臺灣正體
+    - schema: cangjie5             # 倉頡五代
+    - schema: stroke               # 五筆畫
+    - schema: terra_pinyin         # 地球拼音
+  "translator/spelling_hints": 0
