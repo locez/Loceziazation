@@ -11,6 +11,13 @@ bufferline = "multiple"       # 顶部显示 Buffer 栏（类似 LazyVim 的 buf
 idle-timeout = 50             # 降低 LSP 悬浮窗和自动补全的触发延迟（默认 400ms）
 completion-trigger-len = 1    # 输入 1 个字符即触发补全
 
+[editor.soft-wrap]
+enable = true                 # 启用软换行，不修改文件中的实际换行
+max-wrap = 25                 # 尽量避免在单词中间强制换行
+max-indent-retain = 0         # 视觉换行不复制原始缩进，减少右侧空白
+wrap-indicator = "↪ "         # 标记由软换行产生的视觉行
+wrap-at-text-width = true     # 按 text-width（默认 80 列）换行
+
 [editor.cursor-shape]
 # 根据模式改变光标形状，终端需支持（Alacritty 原生支持）
 insert = "bar"
