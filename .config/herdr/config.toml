@@ -15,6 +15,9 @@ auto_switch = false
 # 带一丝樱花梅子调的柔雾深底，自然衔接 Alacritty #232627
 panel_bg = "#241e23"
 sidebar_bg = "#1f1a1f"
+# 如需让顶栏/侧边栏透明（透出终端底色或毛玻璃），注释上面两行并取消下面注释：
+# panel_bg = "reset"
+# sidebar_bg = "reset"
 surface0 = "#362a34"
 surface1 = "#473644"
 active_row_bg = "#3d2c3a"

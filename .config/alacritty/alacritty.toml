@@ -23,6 +23,7 @@ style = "Regular"
 
 [window]
 opacity = 0.8
+blur = true
 startup_mode = "Fullscreen"
 
 [general]
